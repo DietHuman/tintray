@@ -129,7 +129,7 @@ body {
       e.stopPropagation(); muted=!muted;
       try{localStorage.setItem("tt-muted",muted?"1":"0")}catch(err){}
       ctxs.forEach(function(c){muted?c.suspend():c.__ttResume()});
-      showMute(); refocus();
+      showMute(); document.dispatchEvent(new Event("fullscreenchange")); refocus();
     };
     showMute(); box.appendChild(mute);
     var canFull=document.fullscreenEnabled||document.webkitFullscreenEnabled;
@@ -137,7 +137,7 @@ body {
     if(canFull||framed){
       var full=document.createElement("button"); full.type="button";
       function isFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
-      function showFull(){full.innerHTML=isFull()?ICON_EXIT:ICON_FULL; full.title=isFull()?"Leave full screen":"Full screen"; full.setAttribute("aria-label",full.title)}
+      function showFull(){mute.style.display=(isFull()&&!muted)?"none":"";full.innerHTML=isFull()?ICON_EXIT:ICON_FULL; full.title=isFull()?"Leave full screen":"Full screen"; full.setAttribute("aria-label",full.title)}
       full.onclick=function(e){
         e.stopPropagation();
         if(!canFull){window.open(location.href,"_blank");return}
